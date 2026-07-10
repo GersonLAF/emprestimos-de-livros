@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Status {
+  DISPONIVEL
+  EMPRESTADO
+}
+
+model Livro {
+  id           String       @id @default(uuid())
+  titulo       String
+  autor        String
+  categoria    String
+  anoPublicacao   Int
+  status       Status       @default(DISPONIVEL)
+  usuarioId    String
+  criadoEm     DateTime     @default(now())
+  atualizadoEm DateTime     @updatedAt
+  emprestimos  Emprestimo[]
+}
+
+model Emprestimo {
+  id             String    @id @default(uuid())
+  livroId        String
+  nomePessoa     String
+  livro          Livro     @relation(fields: [livroId], references: [id], onDelete: Cascade)
+  dataEmprestimo DateTime  @default(now())
+  dataDevolucao  DateTime?
+}

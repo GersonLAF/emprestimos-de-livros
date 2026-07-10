@@ -1,0 +1,8 @@
+
+CREATE TYPE "Status" AS ENUM ('DISPONIVEL', 'EMPRESTADO');
+
+
+ALTER TABLE "Livro" DROP COLUMN "status",
+ADD COLUMN     "status" "Status" NOT NULL DEFAULT 'DISPONIVEL';
+
+DROP TYPE "StatusLivro";
